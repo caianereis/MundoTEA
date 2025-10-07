@@ -1,0 +1,89 @@
+<div class="registration-container">
+    <div class="registration-box">
+        <div class="header">
+            <h1>Crie sua conta</h1>
+            <p>Preencha os dados abaixo para começar</p>
+        </div>
+
+        <!-- Conexão com o Formulário Reativo no TS -->
+        <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()"> 
+
+            <div class="form-group-row">
+                <div class="form-group">
+                    <label for="firstName">Nome</label>
+                    <input id="firstName" type="text" formControlName="firstName" placeholder="Seu nome">
+                    <div *ngIf="registrationForm.get('firstName')?.invalid && registrationForm.get('firstName')?.touched" class="error-message">
+                        <span *ngIf="registrationForm.get('firstName')?.errors?.['required']">Nome é obrigatório.</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Sobrenome</label>
+                    <input id="lastName" type="text" formControlName="lastName" placeholder="Seu sobrenome">
+                    <div *ngIf="registrationForm.get('lastName')?.invalid && registrationForm.get('lastName')?.touched" class="error-message">
+                        <span *ngIf="registrationForm.get('lastName')?.errors?.['required']">Sobrenome é obrigatório.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input id="email" type="email" formControlName="email" placeholder="seuemail@exemplo.com">
+                <div *ngIf="registrationForm.get('email')?.invalid && registrationForm.get('email')?.touched" class="error-message">
+                    <span *ngIf="registrationForm.get('email')?.errors?.['required']">E-mail é obrigatório.</span>
+                    <span *ngIf="registrationForm.get('email')?.errors?.['email']">E-mail inválido.</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmEmail">Confirme seu E-mail</label>
+                <input id="confirmEmail" type="email" formControlName="confirmEmail" placeholder="Confirme seu e-mail">
+                <div *ngIf="registrationForm.get('confirmEmail')?.invalid && registrationForm.get('confirmEmail')?.touched" class="error-message">
+                    <span *ngIf="registrationForm.get('confirmEmail')?.errors?.['required']">Confirmação de e-mail é obrigatória.</span>
+                </div>
+                <!-- Validação cruzada (erro aplicado ao FormGroup) -->
+                <div *ngIf="registrationForm.errors?.['emailMismatch'] && registrationForm.get('confirmEmail')?.touched" class="error-message">
+                    Os e-mails não coincidem.
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Senha</label>
+                <input id="password" type="password" formControlName="password" placeholder="Sua senha">
+                <div *ngIf="registrationForm.get('password')?.invalid && registrationForm.get('password')?.touched" class="error-message">
+                    <span *ngIf="registrationForm.get('password')?.errors?.['required']">Senha é obrigatória.</span>
+                    <span *ngIf="registrationForm.get('password')?.errors?.['minlength']">A senha deve ter no mínimo 6 caracteres.</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword">Confirme sua Senha</label>
+                <input id="confirmPassword" type="password" formControlName="confirmPassword" placeholder="Confirme sua senha">
+                <div *ngIf="registrationForm.get('confirmPassword')?.invalid && registrationForm.get('confirmPassword')?.touched" class="error-message">
+                    <span *ngIf="registrationForm.get('confirmPassword')?.errors?.['required']">Confirmação de senha é obrigatória.</span>
+                </div>
+                <!-- Validação cruzada (erro aplicado ao FormGroup) -->
+                <div *ngIf="registrationForm.errors?.['passwordMismatch'] && registrationForm.get('confirmPassword')?.touched" class="error-message">
+                    As senhas não coincidem.
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input id="terms" type="checkbox" formControlName="termsAccepted">
+                <label for="terms">
+                    Eu aceito os <a href="#" class="link-termos">Termos de Uso</a> e a <a href="#" class="link-termos">Política de Privacidade (LGPD)</a>.
+                </label>
+            </div>
+            <!-- Validação do checkbox -->
+            <div *ngIf="registrationForm.get('termsAccepted')?.invalid && registrationForm.get('termsAccepted')?.touched" class="error-message">
+                Você deve aceitar os termos para continuar.
+            </div>
+
+            <button type="submit" [disabled]="registrationForm.invalid" [class.disabled]="registrationForm.invalid">
+                Cadastrar
+            </button>
+        </form>
+
+       <div class="footer">
+           <p>Já tem uma conta?
+               <a routerLink="/login">Faça login</a>
+           </p>
+       </div>
+    </div>

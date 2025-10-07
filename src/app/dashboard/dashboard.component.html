@@ -1,0 +1,69 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Cantinho da Diversão</h1>
+    <div class="search-bar">
+      <input
+        type="text"
+        placeholder="Pesquisar por um jogo..."
+        [(ngModel)]="termoPesquisa"
+        (ngModelChange)="pesquisarJogos()"
+      />
+      <ng-container *ngIf="termoPesquisa">
+        <button class="clear-search" (click)="limparPesquisa()">×</button>
+      </ng-container>
+    </div>
+  </header>
+
+  <ng-container *ngIf="!termoPesquisa">
+    <div
+      class="fileira-wrapper"
+      *ngFor="let fileira of carrosselData; let idx = index"
+      (mouseenter)="onMouseEnter(idx)"
+      (mouseleave)="onMouseLeave(idx)"
+    >
+      <h2>{{ fileira.titulo }}</h2>
+      <div class="fileira-carousel">
+        <button class="prev-btn" (click)="prevSlide(idx)">‹</button>
+        <div class="carousel-container">
+          <div
+            class="carousel-track"
+            [style.transform]="'translateX(-' + (fileira.slideIndex * 100) + '%)'"
+          >
+            <div class="carousel-slide" *ngFor="let slide of fileira.slides">
+              <div class="games-grid">
+                <div class="game-card" *ngFor="let jogo of slide">
+                  <img [src]="jogo.imagem" [alt]="jogo.nome" class="game-image" />
+                  <h2>{{ jogo.nome }}</h2>
+                  <p>{{ jogo.descricao }}</p>
+                  <div class="actions">
+                    <button (click)="jogar(jogo)">Jogar</button>
+                    <button (click)="detalhes(jogo)">Detalhes</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="next-btn" (click)="nextSlide(idx)">›</button>
+      </div>
+    </div>
+  </ng-container>
+
+  <ng-container *ngIf="termoPesquisa">
+    <div *ngIf="jogosPesquisados.length === 0" class="no-results">
+      Desculpe, não encontramos nenhum jogo com esse nome.
+    </div>
+
+    <div class="games-grid" *ngIf="jogosPesquisados.length > 0">
+      <div class="game-card" *ngFor="let jogo of jogosPesquisados">
+        <img [src]="jogo.imagem" [alt]="jogo.nome" class="game-image" />
+        <h2>{{ jogo.nome }}</h2>
+        <p>{{ jogo.descricao }}</p>
+        <div class="actions">
+          <button (click)="jogar(jogo)">Jogar</button>
+          <button (click)="detalhes(jogo)">Detalhes</button>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

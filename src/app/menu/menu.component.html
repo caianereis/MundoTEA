@@ -1,0 +1,32 @@
+<button 
+  class="menu-toggle" 
+  [class.aberto]="menuAberto" 
+  (click)="toggleMenu()">☰</button>
+
+<div class="menu-container" [class.aberto]="menuAberto">
+  
+  <div class="menu-header">
+    <span>MENU</span>
+  </div>
+
+  <div *ngIf="AuthService.usuarioLogado" class="user-info">
+    <span>Olá, <strong>{{AuthService.usuarioLogado.nome }}</strong>!</span>
+  </div>
+
+  <div *ngIf="AuthService.usuarioLogado" class="conquistas-section">
+    <h4>Suas Conquistas:</h4>
+    <ul>
+      <li *ngFor="let conquista of AuthService.usuarioLogado.conquistas"
+          [class.no-img]="conquista.nome === 'Primeiro Jogo' || conquista.nome === 'Explorador' || conquista.nome === 'Mestre da Memória'">
+        <img [src]="conquista.imagem" [alt]="conquista.nome">
+        <span>{{ conquista.nome }}</span>
+      </li>
+      <li *ngIf="!AuthService.usuarioLogado.conquistas || AuthService.usuarioLogado.conquistas.length === 0">
+        Nenhuma conquista ainda. Jogue para ganhar!
+      </li>
+    </ul>
+  </div>
+
+  <button class="logout-button" (click)="logout()">Logout</button>
+
+</div>
